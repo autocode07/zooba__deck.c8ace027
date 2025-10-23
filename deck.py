@@ -394,9 +394,7 @@ class Hand(list):
 
         # If we now have a searchable type, search for it
         if isinstance(card_suit_or_value, Value):
-            for i, c in enumerate(self):
-                if start <= i < stop and c.value == card_suit_or_value:
-                    return i
+            pass
         elif isinstance(card_suit_or_value, Suit):
             for i, c in enumerate(self):
                 if start <= i < stop and c.suit == card_suit_or_value:
