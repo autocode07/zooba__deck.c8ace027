@@ -497,7 +497,26 @@ class Hand(list):
 
     @staticmethod
     def _aces_high_sort_key(card):
-        return aces_high(card.value or 0), card.suit
+        """TODO: Implement this function"""
+        rank_values = {
+            '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10,
+            'T': 10, 'J': 11, 'Q': 12, 'K': 13, 'A': 14
+        }
+    
+        suit_values = {'C': 1, 'D': 2, 'H': 3, 'S': 4}  # Clubs, Diamonds, Hearts, Spades
+    
+        if isinstance(card, str):
+            if len(card) == 2:
+                rank, suit = card[0], card[1]
+            elif len(card) == 3 and card[:2] == '10':
+                rank, suit = '10', card[2]
+            else:
+                rank, suit = card[:-1], card[-1]
+        else:
+            # Assume card has rank and suit attributes
+            rank, suit = card.rank, card.suit
+    
+        return (rank_values.get(rank, 0), suit_values.get(suit, 0))
 
     @property
     def _poker_sort_key(self):
