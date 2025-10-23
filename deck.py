@@ -354,15 +354,6 @@ class Hand(list):
     specifier is either 'asc' or 'desc', to sort cards for display.
     """
 
-    def check_contents(self):
-        invalid = [c for c in self if not isinstance(c, Card)]
-        if invalid:
-            raise ValueError(
-                "invalid objects in hand: {}".format(
-                    ", ".join(repr(c) for c in invalid)
-                )
-            )
-
     def index(self, card_suit_or_value, start=0, stop=sys.maxsize):
         """Locate the first matching card, suit or value."""
         # Being passed a whole card is our fast path
@@ -488,9 +479,6 @@ class Hand(list):
     def __or__(self, other):
         return type(self)(self.union(other))
 
-    def __ibitor__(self, other):
-        self[:] = self.union(other)
-
     @staticmethod
     def _default_sort_key(card):
         return card.value or 0, card.suit
@@ -538,9 +526,6 @@ class Hand(list):
             cards = self.sorted()
             spec = spec[:-3]
         return "".join(format(c, spec) for c in cards)
-
-    def __str__(self):
-        return format(self)
 
     def __repr__(self):
         return "<Hand({!s})>".format(super().__repr__())
