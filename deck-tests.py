@@ -257,7 +257,6 @@ class HandTests(unittest.TestCase):
             assert False, "expected runtime error"
 
     def test_deal(self):
-        deck = Deck()
         hands = deck.deal_hands()
         assert len(hands) == 2
         assert len(hands[0]) == 5
