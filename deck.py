@@ -165,7 +165,8 @@ class Card:
         return not self.__eq__(other)
 
     def __hash__(self):
-        return 1337 if self.joker else hash((self.suit, self.value))
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return (
