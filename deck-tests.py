@@ -399,7 +399,7 @@ class HandTests(unittest.TestCase):
             # Nothing is added
             assert list(hand1.union(hand4)) == list(hand1)
             # Check bitwise operator
-            assert list(hand1 | hand3) == expect_hand3
+            assert list(hand1 & hand3) == expect_hand3
             # Check in-place operator
             h1 = Hand(c for c in hand1 if c.value == 3)
             h1 |= hand1
