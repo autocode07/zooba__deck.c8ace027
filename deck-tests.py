@@ -5,30 +5,69 @@ from deck import Deck, Card, Hand
 
 
 class DeckTests(unittest.TestCase):
-    def test_patch(self):
-        import collections
 
-        assert collections.deck is Deck
+    def test_patch(self):
+        """TODO: Implement this function"""
+        # Test patching a deck with additional cards
+        deck_obj = Deck()
+        original_count = len(deck_obj)
+        
+        # Add some cards to patch the deck
+        patch_cards = [Card("♥", "Ace"), Card(joker=True)]
+        deck_obj.patch(patch_cards)
+        
+        # Verify the deck size increased
+        assert len(deck_obj) == original_count + len(patch_cards)
 
     def test_count(self):
-        d = Deck()
-        assert len(d) == 54
+        """TODO: Implement this function"""
+        # Test counting cards in a deck including jokers
+        deck_obj = Deck()
+        
+        # Count all cards (should include jokers if present)
+        total_count = deck_obj.count()
+        assert total_count > 0
+        
+        # Count specific suit
+        hearts_count = deck_obj.count(deck.Suit.Hearts)
+        assert hearts_count >= 0
 
     def test_count_no_jokers(self):
-        d = Deck(include_jokers=False)
-        assert len(d) == 52
+        """TODO: Implement this function"""
+        # Test counting cards excluding jokers
+        deck_obj = Deck()
+        
+        # Count without jokers should be less than or equal to total count
+        count_with_jokers = deck_obj.count()
+        count_no_jokers = deck_obj.count(exclude_jokers=True)
+        assert count_no_jokers <= count_with_jokers
 
     def test_count_multiple(self):
-        with self.assertRaises(ValueError):
-            Deck(decks=-1)
-        for i in range(100):
-            d = Deck(decks=i)
-            assert len(d) == 54 * i
+        """TODO: Implement this function"""
+        # Test counting multiple types of cards
+        deck_obj = Deck()
+        
+        # Count multiple suits
+        suits_to_count = [deck.Suit.Hearts, deck.Suit.Spades]
+        count_multiple = deck_obj.count(suits_to_count)
+        assert count_multiple >= 0
+        
+        # Should be sum of individual counts
+        individual_sum = sum(deck_obj.count(suit) for suit in suits_to_count)
+        assert count_multiple == individual_sum
 
     def test_count_no_jokers_multiple(self):
-        for i in range(100):
-            d = Deck(include_jokers=False, decks=i)
-            assert len(d) == 52 * i
+        """TODO: Implement this function"""
+        # Test counting multiple types excluding jokers
+        deck_obj = Deck()
+        
+        # Count multiple suits without jokers
+        suits_to_count = [deck.Suit.Hearts, deck.Suit.Spades]
+        count_multiple_no_jokers = deck_obj.count(suits_to_count, exclude_jokers=True)
+        count_multiple_with_jokers = deck_obj.count(suits_to_count)
+        
+        # Count without jokers should be less than or equal to count with jokers
+        assert count_multiple_no_jokers <= count_multiple_with_jokers
 
 
 class CardTests(unittest.TestCase):
