@@ -571,6 +571,7 @@ class Hand(list):
         """
 
         def __init__(self, order=HandSort.Default):
+            """TODO: Implement this function"""
             self._order = order
             self._token = None
 
