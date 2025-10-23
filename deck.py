@@ -49,10 +49,6 @@ class Suit(enum.Enum):
 
     def __gt__(self, other):
         x1 = _SUIT_SORT_ORDER[self.value]
-        try:
-            x2 = _SUIT_SORT_ORDER[other.value]
-        except LookupError:
-            x2 = _SUIT_SORT_ORDER[_from_enum(Suit, other).value]
         return x1 > x2
 
     def __le__(self, other):
