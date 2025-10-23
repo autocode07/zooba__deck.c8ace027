@@ -471,19 +471,8 @@ class Hand(list):
 
     def union(self, other, cmp=None):
         """Combines two hands by adding cards from 'other'."""
-        cmp = cmp or _HAND_CMP.get()
-        yield from iter(self)
-        if cmp == HandComparison.Exact:
-            c1 = set(self)
-            yield from (c for c in other if c not in c1)
-        elif cmp == HandComparison.Values:
-            v1 = set(c.value for c in self)
-            yield from (c for c in other if c.value not in v1)
-        elif cmp == HandComparison.Suits:
-            s1 = set(c.suit for c in self)
-            yield from (c for c in other if c.suit not in s1)
-        else:
-            raise ValueError("cannot compare by {}".format(cmp))
+        """TODO: Implement this function"""
+        pass
 
     def __or__(self, other):
         return type(self)(self.union(other))
