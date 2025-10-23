@@ -164,14 +164,6 @@ class Card:
     def __ne__(self, other):
         return not self.__eq__(other)
 
-    def __hash__(self):
-        return 1337 if self.joker else hash((self.suit, self.value))
-
-    def __repr__(self):
-        return (
-            "Card(joker=True)" if self.joker else f"Card({self.suit!r}, {self.value!r})"
-        )
-
     def __str__(self):
         return format(self, ".")
 
